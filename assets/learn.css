@@ -1,0 +1,213 @@
+
+.learn-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+
+.learn-intro {
+    margin-bottom: 35px;
+}
+
+.learn-intro h1 {
+    color: var(--text);
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.learn-intro p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.learn-search {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.learn-search input {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 18px;
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+}
+
+.learn-search input:focus {
+    border-color: var(--teal);
+}
+
+.learn-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.learn-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    background-color: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.filter-btn.active {
+    background-color: var(--teal);
+    color: var(--bg);
+    border-color: var(--teal);
+}
+
+/* Lesson grid */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Individual lesson card */
+.lesson-card {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+/* Card hover effect */
+.lesson-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-5px);
+}
+
+/* Lesson icon */
+.lesson-icon {
+    font-size: 2.5rem;
+    margin-bottom: 18px;
+}
+
+/* Lesson title */
+.lesson-card h2 {
+    color: var(--text);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+/* Lesson description */
+.lesson-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Progress section */
+.lesson-progress {
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* Progress track */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Completed progress */
+.progress-fill {
+    height: 100%;
+    background-color: var(--teal);
+    border-radius: 10px;
+}
+
+/* Learn more link */
+.learn-more {
+    display: inline-block;
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Link hover effect */
+.learn-more:hover {
+    color: var(--amber);
+    transform: translateX(5px);
+}
+
+/* Tablet screens */
+@media (max-width: 900px) {
+    .lesson-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .lesson-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learn-page {
+        padding: 30px 16px;
+    }
+
+    .learn-intro h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Spacing before the shared footer */
+.lesson-grid {
+    margin-bottom: 50px;
+}
+
+/* Keep all lesson cards equal in width */
+.lesson-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Control lesson illustration dimensions */
+.lesson-icon {
+    width: 100%;
+}
+
+.lesson-icon img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+}
