@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz | CyberSafe Ethiopia</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            🛡️ CyberSafe Ethiopia
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#learning">Learn</a>
+            <a href="#">Threats</a>
+            <a href="quiz.html" class="active">Quiz</a>
+            <a href="#">Help Now</a>
+        </div>
+
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="om">Afaan Oromoo</option>
+            <option value="am">አማርኛ</option>
+        </select>
+
+    </div>
+
+    <div class="quiz-container">
+
+        <div class="quiz-heading">
+            <p class="small-title">LEARN • PRACTICE • STAY SAFE</p>
+            <h1 id="mainTitle">Cybersecurity Quiz</h1>
+            <p id="mainDescription">
+                Choose your level and test your digital safety knowledge.
+            </p>
+        </div>
+
+        <div class="level-container" id="levelScreen">
+
+            <div class="level-card beginner">
+                <div class="level-icon">🌱</div>
+                <h2 id="beginnerTitle">Beginner</h2>
+                <p id="beginnerDescription">
+                    Learn the basic rules of staying safe online.
+                </p>
+                <p class="question-total">5 Questions</p>
+                <button class="level-button" onclick="startQuiz('beginner')">
+                    Start Level
+                </button>
+            </div>
+
+            <div class="level-card intermediate">
+                <div class="level-icon">🔐</div>
+                <h2 id="intermediateTitle">Intermediate</h2>
+                <p id="intermediateDescription">
+                    Learn how to recognize common online threats.
+                </p>
+                <p class="question-total">5 Questions</p>
+                <button class="level-button" onclick="startQuiz('intermediate')">
+                    Start Level
+                </button>
+            </div>
+
+            <div class="level-card advanced">
+                <div class="level-icon">🛡️</div>
+                <h2 id="advancedTitle">Advanced</h2>
+                <p id="advancedDescription">
+                    Apply your knowledge to real-life digital situations.
+                </p>
+                <p class="question-total">5 Questions</p>
+                <button class="level-button" onclick="startQuiz('advanced')">
+                    Start Level
+                </button>
+            </div>
+
+        </div>
+
+        <div class="quiz-layout" id="quizScreen" hidden>
+
+            <div class="quiz-card">
+
+                <div class="question-top">
+                    <span id="questionNumber">Question 1 of 5</span>
+                    <span id="questionPercent">20%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <h2 id="questionText"></h2>
+
+                <div class="answer-list" id="answerList"></div>
+
+                <div class="feedback-text" id="feedbackText" hidden></div>
+
+                <div class="hint-area">
+
+                    <button class="hint-button" id="hintButton">
+                        💡 Hint
+                    </button>
+
+                    <p id="hintText" class="hint-text" hidden></p>
+
+                </div>
+
+                <div class="quiz-actions">
+
+                    <button class="next-button" id="nextButton">
+                        Next Question →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="quiz-sidebar">
+
+                <div class="side-card">
+                    <h3 id="progressTitle">Your Progress</h3>
+
+                    <p id="sideQuestionNumber">
+                        Question 1 / 5
+                    </p>
+
+                    <div class="side-progress">
+                        <div id="sideProgressFill"></div>
+                    </div>
+                </div>
+
+                <div class="side-card">
+                    <h3 id="badgeTitle">Your Badges</h3>
+
+                    <div class="badges">
+
+                        <div class="badge-item">
+                            <span>🌱</span>
+                            <p id="badgeBeginner">Beginner</p>
+                        </div>
+
+                        <div class="badge-item">
+                            <span>🔐</span>
+                            <p id="badgeIntermediate">Intermediate</p>
+                        </div>
+
+                        <div class="badge-item">
+                            <span>🛡️</span>
+                            <p id="badgeAdvanced">Advanced</p>
+                        </div>
+
+                    </div>
+
+                    <p class="badge-note" id="badgeNote">
+                        Score at least 4 out of 5 to earn a level badge.
+                    </p>
+                </div>
+
+                <div class="side-card score-card">
+                    <h3 id="scoreTitle">Your Score</h3>
+                    <p class="score-number" id="currentScore">0</p>
+                    <p id="correctAnswers">Correct answers</p>
+                </div>
+
+                <button class="back-button" id="backButton">
+                    ← Back to Levels
+                </button>
+
+            </div>
+
+        </div>
+
+    <div class="result-card" id="resultScreen" hidden>
+
+            <div class="result-icon" id="resultIcon">🏆</div>
+
+            <h2 id="resultTitle">Level Completed!</h2>
+
+            <p id="resultDescription">
+                You have completed this level.
+            </p>
+
+            <div class="final-score" id="finalScore">
+                0 / 5
+            </div>
+
+            <p id="resultMessage"></p>
+
+            <div class="result-actions">
+                <button class="next-button" id="retryButton">
+                    Try Again
+                </button>
+
+                <button class="back-button" id="levelsButton">
+                    Choose Another Level
+                </button>
+            </div>
+
+        </div>
+
+        <div class="quiz-footer">
+            <p>© 2026 CyberSafe Ethiopia | Stay Smart. Stay Safe.</p>
+        </div>
+
+    </div>
+
+    <script src="myjavascript.js"></script>
+
+</body>
+</html>
