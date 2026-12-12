@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe Ethiopia | Know the Threats</title>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/threats.css">
+</head>
+<body data-page="threats">
+  <div id="site-header"></div>
+  <main class="threats-page">
+    <section class="threats-intro">
+      <h1>Know the Threats</h1>
+      <p>Learn about common online threats and how to stay protected.</p>
+    </section>
+
+    <section class="threats-grid" aria-label="Common online threats">
+      <article class="threat-card"><div class="threat-icon" aria-hidden="true">✉</div><h2>Phishing</h2><p>Fake emails and links that steal your logins.</p><button class="threat-tip-link" data-tip="Check the sender carefully. Do not open unexpected links. Visit the official website or app yourself.">How to stay safe <span>→</span></button></article>
+      <article class="threat-card"><div class="threat-icon" aria-hidden="true">⚠</div><h2>Online Scams</h2><p>Fake jobs, prizes and loan offers asking for money.</p><button class="threat-tip-link" data-tip="Be cautious of offers asking for an upfront fee or promising guaranteed rewards. Verify the organization independently.">How to stay safe <span>→</span></button></article>
+      <article class="threat-card"><div class="threat-icon" aria-hidden="true">⌁</div><h2>Malware</h2><p>Harmful apps and files that infect your device.</p><button class="threat-tip-link" data-tip="Install apps from trusted official stores, avoid unknown attachments and keep your device updated.">How to stay safe <span>→</span></button></article>
+      <article class="threat-card"><div class="threat-icon" aria-hidden="true">♙</div><h2>Identity Theft</h2><p>Someone using your details to pretend to be you.</p><button class="threat-tip-link" data-tip="Keep personal details private. Use unique passwords and enable two-factor authentication where available.">How to stay safe <span>→</span></button></article>
+      <article class="threat-card"><div class="threat-icon" aria-hidden="true">▣</div><h2>SIM Swap &amp; OTP Fraud</h2><p>Criminals taking over your number or asking for your code.</p><button class="threat-tip-link" data-tip="Never share your OTP or PIN. If your phone suddenly loses network service, contact your mobile provider using its official contact details.">How to stay safe <span>→</span></button></article>
+    </section>
+
+    <section class="threat-report">
+      <div><h2>Seen a scam?</h2><p>Report it so others are warned. Takes one minute.</p></div>
+      <a class="btn primary" href="scam-checker.html">Report a scam</a>
+    </section>
+
+    <section class="threat-chart">
+      <h2>Reports by threat type</h2><p class="threat-muted">Sample data for design only</p>
+      <div class="threat-bars" role="img" aria-label="Sample reports by threat type: Phishing 30, Scams 24, Malware 17, Identity theft 12, SIM swap 20">
+        <div class="threat-bar-item"><b>30</b><span class="threat-bar" style="height:100%"></span><small>Phishing</small></div>
+        <div class="threat-bar-item"><b>24</b><span class="threat-bar" style="height:80%"></span><small>Scams</small></div>
+        <div class="threat-bar-item"><b>17</b><span class="threat-bar amber" style="height:57%"></span><small>Malware</small></div>
+        <div class="threat-bar-item"><b>12</b><span class="threat-bar amber" style="height:40%"></span><small>ID theft</small></div>
+        <div class="threat-bar-item"><b>20</b><span class="threat-bar" style="height:67%"></span><small>SIM swap</small></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="threatTipDialog" class="threat-tip-dialog" aria-labelledby="threatTipTitle">
+    <span class="threat-label">SAFETY TIP</span>
+    <h2 id="threatTipTitle">How to stay safe</h2>
+    <p id="threatTipText"></p>
+    <div class="row"><button class="btn primary" type="button" data-close>Got it</button></div>
+  </dialog>
+  <div id="site-footer"></div>
+  <script src="assets/home.js"></script>
+  <script src="assets/threats.js"></script>
+</body>
+</html>

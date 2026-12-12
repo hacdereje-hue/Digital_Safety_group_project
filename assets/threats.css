@@ -1,0 +1,59 @@
+:root{--threat-bg:#06101F;--threat-panel:#0D1B31;--threat-line:#1B3050;--threat-text:#E8F1FA;--threat-muted:#A9B8CF;--threat-teal:#22D3C5;--threat-amber:#FFB347;--threat-red:#FF706B}
+.threats-page,.scam-checker-page{max-width:1200px;margin:0 auto;padding:32px 32px 64px;color:var(--threat-text)}
+.threats-intro,.checker-intro{margin-bottom:28px}
+.threats-intro h1,.checker-intro h1{font-size:clamp(34px,5vw,48px);letter-spacing:-.025em;margin:0 0 10px}
+.threats-intro p,.checker-intro p{margin:0;color:var(--threat-muted);font-size:17px}
+.threats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.threat-card{min-height:190px;padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start;background:var(--threat-panel);border:1px solid var(--threat-line);border-radius:16px;position:relative}
+.threat-card:before{content:"";position:absolute;left:-1px;top:-1px;width:17px;height:11px;border-top:2px solid var(--threat-teal);border-left:2px solid var(--threat-teal);border-radius:14px 0 0}
+.threat-icon{font-size:27px;line-height:1.2;color:var(--threat-teal);height:36px}
+.threat-card h2{font-size:19px;margin:8px 0}
+.threat-card p{font-size:14px;line-height:1.55;color:var(--threat-muted);margin:0 0 16px}
+.threat-tip-link{margin-top:auto;padding:0;background:none;border:0;color:var(--threat-teal);font:600 13px Inter,sans-serif;cursor:pointer}
+.threat-tip-link span{font-size:17px;margin-left:4px}
+.threat-tip-link:hover{color:#5EEAD4}
+.threat-report,.threat-chart{margin-top:20px;padding:22px 24px;background:var(--threat-panel);border:1px solid var(--threat-line);border-radius:16px}
+.threat-report{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.threat-report h2,.threat-chart h2{font-size:19px;margin:0 0 6px}
+.threat-report p,.threat-muted{font-size:13px;color:var(--threat-muted);margin:0}
+.threat-bars{height:190px;max-width:760px;margin:18px auto 0;display:flex;align-items:flex-end;justify-content:space-around;gap:20px;border-bottom:1px solid var(--threat-line);padding:0 10px}
+.threat-bar-item{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.threat-bar-item b{font:11px monospace;color:var(--threat-text)}
+.threat-bar{display:block;width:min(55px,70%);min-height:12px;background:var(--threat-teal);border-radius:7px 7px 3px 3px}
+.threat-bar.amber{background:var(--threat-amber)}
+.threat-bar-item small{font-size:11px;color:var(--threat-muted);white-space:nowrap}
+.threat-tip-dialog{background:var(--threat-panel);color:var(--threat-text);border:1px solid var(--threat-line);border-radius:16px;padding:28px}
+.threat-tip-dialog h2{margin:10px 0;font-size:23px}
+.threat-tip-dialog p{color:var(--threat-muted);line-height:1.6}
+.threat-label{font:600 12px monospace;letter-spacing:.06em;color:var(--threat-teal)}
+.threat-tip-dialog .row{margin-top:18px}
+.checker-intro{margin-bottom:28px}
+.checker-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.checker-input-card,.checker-result-card{position:relative;padding:24px 22px;min-height:320px;background:var(--threat-panel);border:1px solid var(--threat-line);border-radius:16px}
+.checker-input-card label{display:block;font-size:15px;margin:0 0 10px}
+.checker-input-card textarea{width:100%;min-height:160px;resize:vertical;padding:13px 12px;background:var(--threat-bg);border:1px solid #34507A;border-radius:10px;color:var(--threat-text);font:13px/1.5 monospace;outline:none}
+.checker-input-card textarea:focus{border-color:var(--threat-teal);box-shadow:0 0 0 2px #22D3C522}
+.checker-input-card textarea::placeholder{color:#8192AA}
+.checker-buttons{display:flex;gap:10px;margin-top:14px}
+.checker-buttons .btn{font-size:14px}
+.checker-note{margin:12px 0 0;font-size:12px;color:var(--threat-muted)}
+.checker-error{font-size:12px;color:var(--threat-red);margin:8px 0 0}
+.checker-result-card:after{content:"";position:absolute;right:-1px;bottom:-1px;width:17px;height:11px;border-right:2px solid var(--threat-teal);border-bottom:2px solid var(--threat-teal);border-radius:0 0 14px}
+.checker-empty{text-align:center;padding:40px 12px 20px}
+.checker-scan-mark{font-size:55px;color:var(--threat-teal);line-height:1}
+.checker-empty h2{font-size:19px;margin:12px 0 6px}
+.checker-empty p{max-width:310px;margin:0 auto;color:var(--threat-muted);font-size:13px}
+.checker-risk-heading{display:flex;align-items:center;gap:17px;margin:20px 0 17px}
+.checker-risk-score{font-size:52px;line-height:1;color:var(--threat-red);font-weight:600;letter-spacing:-.04em}
+.checker-risk-heading h2{font:700 16px monospace;color:var(--threat-red);margin:0 0 5px}
+.checker-risk-heading p{font-size:12px;color:var(--threat-muted);margin:0;line-height:1.45}
+.checker-meter{height:8px;background:#203753;border-radius:10px;overflow:hidden;margin:0 0 17px}
+.checker-meter span{display:block;height:100%;width:0;background:var(--threat-red);border-radius:10px;transition:width .3s}
+.checker-flags{list-style:none;padding:0;margin:0 0 14px}
+.checker-flags li{font:12px/1.5 monospace;color:#D4DFEC;margin:9px 0}
+.checker-flags li:before{content:"×";font:18px Inter,sans-serif;color:var(--threat-red);margin-right:9px;vertical-align:-1px}
+.checker-advice{font-size:13px;line-height:1.55;color:#D8E2EE;margin:14px 0 0}
+.checker-advice b{color:var(--threat-text)}
+@media(max-width:1000px){.threats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.threats-page,.scam-checker-page{padding:24px 20px 48px}.checker-grid{grid-template-columns:1fr}.threats-intro p,.checker-intro p{font-size:15px}}
+@media(max-width:480px){.threats-grid{grid-template-columns:1fr}.threat-card{min-height:160px}.threat-report{align-items:flex-start;flex-direction:column}.threat-bars{gap:8px;height:165px;padding:0 2px}.threat-bar-item small{font-size:9px}.checker-input-card,.checker-result-card{padding:19px 16px}.checker-risk-score{font-size:44px}}

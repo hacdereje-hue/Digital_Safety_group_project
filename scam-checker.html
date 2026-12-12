@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe Ethiopia | Scam Checker</title>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/threats.css">
+</head>
+<body data-page="checker">
+  <div id="site-header"></div>
+  <main class="scam-checker-page">
+    <section class="checker-intro">
+      <h1>Scam Checker</h1>
+      <p>Paste a suspicious SMS, email or link. We show the red flags and what to do.</p>
+    </section>
+
+    <section class="checker-grid">
+      <form class="checker-input-card" id="checkerForm">
+        <label for="messageInput">Message or link</label>
+        <textarea id="messageInput" rows="7" maxlength="5000" placeholder="Paste a suspicious SMS, email or link here..."></textarea>
+        <div class="checker-buttons"><button class="btn primary" type="submit">Analyze message</button><button class="btn ghost" id="clearButton" type="button">Clear</button></div>
+        <p class="checker-note">Your text is not stored. This check runs in your browser.</p>
+        <p class="checker-error" id="inputError" role="alert" hidden></p>
+      </form>
+
+      <section class="checker-result-card" id="resultCard" aria-live="polite">
+        <span class="threat-label">SCAN RESULT</span>
+        <div id="emptyState" class="checker-empty"><div class="checker-scan-mark">◎</div><h2>Ready to scan</h2><p>Paste a message to see its risk level and possible warning signs.</p></div>
+        <div id="resultContent" hidden>
+          <div class="checker-risk-heading"><strong id="riskScore" class="checker-risk-score">92</strong><div><h2 id="riskLevel">HIGH RISK</h2><p id="riskDescription">Very likely to be a scam. Do not reply.</p></div></div>
+          <div class="checker-meter"><span id="riskMeterFill"></span></div>
+          <ul class="checker-flags" id="redFlags"></ul>
+          <p class="checker-advice"><b>What to do:</b> <span id="recommendation"></span></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/home.js"></script>
+  <script src="assets/scam-checker.js"></script>
+</body>
+</html>
