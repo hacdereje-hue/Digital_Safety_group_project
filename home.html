@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CyberSafe Ethiopia | Home</title>
+    <meta
+      name="description"
+      content="Learn about online threats, protect your personal information and build safe internet habits."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/home.css" />
+  </head>
+  <body data-page="home">
+    <div id="site-header"></div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <h1>
+            <span data-i18n="h1a">Stay Safe in the</span>
+            <span class="accent" data-i18n="h1b">Digital World</span>
+          </h1>
+          <p class="lead" data-i18n="lead">
+            Learn about online threats, protect your personal information and
+            build safe internet habits.
+          </p>
+          <a href="learn.html" class="btn primary big" data-i18n="cta"
+            >Start Learning</a
+          >
+        </div>
+        <svg
+          class="radar"
+          viewBox="0 0 300 300"
+          role="img"
+          aria-label="Radar graphic that scans for online threats"
+        >
+          <defs>
+            <radialGradient id="rg">
+              <stop offset="0" stop-color="#22D3C5" stop-opacity=".02" />
+              <stop offset="1" stop-color="#22D3C5" stop-opacity=".18" />
+            </radialGradient>
+            <linearGradient id="sg">
+              <stop offset="0" stop-color="#22D3C5" stop-opacity="0" />
+              <stop offset="1" stop-color="#22D3C5" stop-opacity=".5" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="150"
+            cy="150"
+            r="145"
+            fill="url(#rg)"
+            stroke="#22D3C5"
+            stroke-opacity=".5"
+          />
+          <circle cx="150" cy="150" r="100" fill="none" stroke="#1B3050" />
+          <circle cx="150" cy="150" r="55" fill="none" stroke="#1B3050" />
+          <path d="M150 5v290M5 150h290" stroke="#1B3050" />
+          <g class="sweep">
+            <path d="M150 150L150 5A145 145 0 0 1 252 47Z" fill="url(#sg)" />
+          </g>
+          <circle class="blink" cx="205" cy="95" r="7" fill="#FFB347" />
+          <circle class="blink" cx="95" cy="205" r="7" fill="#FFB347" />
+          <circle cx="215" cy="200" r="6" fill="#22D3C5" />
+          <circle cx="150" cy="150" r="5" fill="#E8F1FA" />
+        </svg>
+      </section>
+
+      <div class="explore">
+        <span id="exploreText"></span>
+        <div
+          class="bar"
+          id="bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="0"
+          aria-labelledby="exploreText"
+        >
+          <span id="barFill"></span>
+        </div>
+        <button class="link-btn" id="resetBtn" data-i18n="reset">Reset</button>
+      </div>
+      <section class="cards" aria-label="Explore the platform">
+        <a class="card" href="learn.html" data-section="learn">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" />
+            <path d="M8 7h7" />
+          </svg>
+          <h2 data-i18n="c1t">Interactive Lessons</h2>
+          <p data-i18n="c1d">
+            Learn safe habits through short, practical lessons.
+          </p>
+        </a>
+        <a class="card" href="threats.html" data-section="threats">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" />
+            <path d="M8.5 12l2.5 2.5 4.5-5" />
+          </svg>
+          <h2 data-i18n="c2t">Threat Awareness</h2>
+          <p data-i18n="c2d">
+            Know common online risks and their warning signs.
+          </p>
+        </a>
+        <a class="card" href="quiz.html" data-section="quiz">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="17" rx="2" />
+            <path d="M9 9h6M9 13h6M9 17h3" />
+          </svg>
+          <h2 data-i18n="c3t">Safety Quiz</h2>
+          <p data-i18n="c3d">Check what you have learned with a short quiz.</p>
+        </a>
+        <a class="card" href="about.html#resources" data-section="about">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 6a4 4 0 005 5l-9 9a2 2 0 01-3-3l9-9a4 4 0 01-2-2z" />
+          </svg>
+          <h2 data-i18n="c4t">Helpful Resources</h2>
+          <p data-i18n="c4d">Find trusted places to keep learning.</p>
+        </a>
+      </section>
+
+      <section class="tip">
+        <div>
+          <span class="label" data-i18n="tipLabel">Tip of the day</span>
+          <p id="dayTip" aria-live="polite"></p>
+        </div>
+        <button class="btn ghost" id="moreTips" data-i18n="more">
+          More tips
+        </button>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <dialog id="tipDlg" aria-labelledby="tipCount">
+      <span class="label" id="tipCount"></span>
+      <p id="tipText" class="big" aria-live="polite"></p>
+      <div class="row between">
+        <button class="btn ghost" id="prevTip" data-i18n="prev">
+          Previous
+        </button>
+        <button class="btn ghost" data-close data-i18n="close">Close</button>
+        <button class="btn primary" id="nextTip" data-i18n="next">Next</button>
+      </div>
+    </dialog>
+
+    <dialog id="cardDlg" aria-labelledby="cardTitle">
+      <h2 id="cardTitle"></h2>
+      <span class="label" data-i18n="inside">What you will find</span>
+      <ul id="cardList"></ul>
+      <div class="row">
+        <a class="btn primary" id="cardOpen" href="#" data-i18n="openPage"
+          >Open page</a
+        >
+        <button class="btn ghost" type="button" data-close data-i18n="close">
+          Close
+        </button>
+      </div>
+    </dialog>
+
+    <script src="assets/home.js"></script>
+  </body>
+</html>
