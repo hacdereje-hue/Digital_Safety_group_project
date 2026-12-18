@@ -1,0 +1,350 @@
+/* CyberSafe Ethiopia | THREATS page only. Colors and buttons come from style.css. */
+body {
+    background: var(--bg)
+}
+
+.threats h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -.02em;
+    margin-bottom: 12px
+}
+
+.intro {
+    max-width: 760px
+}
+
+.intro p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: var(--muted)
+}
+
+.t-progress {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 14px;
+    color: var(--muted)
+}
+
+.box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px
+}
+
+.box h2 {
+    font-size: 22px;
+    margin-bottom: 8px
+}
+
+.box h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--teal)
+}
+
+.box p {
+    margin: 0
+}
+
+/* Topic tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 32px 0 24px
+}
+
+.tab {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--line2);
+    border-radius: 999px;
+    background: none;
+    color: var(--text);
+    font: 600 15px Inter, sans-serif;
+    cursor: pointer
+}
+
+.tab:hover {
+    background: #12274A
+}
+
+.tab[aria-selected="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #03211E
+}
+
+.tab .done {
+    margin-left: 6px
+}
+
+/* Topic panel */
+#panel {
+    outline-offset: 6px
+}
+
+.p-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 20px;
+    align-items: start
+}
+
+.p-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+
+.ill {
+    margin-bottom: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(34, 211, 197, .06)
+}
+
+.ill svg {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px
+}
+
+.signs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.signs label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer
+}
+
+.signs label:hover {
+    border-color: var(--line2)
+}
+
+.signs li.on label {
+    border-color: var(--amber);
+    background: rgba(255, 179, 71, .07)
+}
+
+.signs input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--teal)
+}
+
+/* Signs meter */
+.meter {
+    margin-top: 18px
+}
+
+.track {
+    height: 10px;
+    margin-top: 8px;
+    border-radius: 5px;
+    background: var(--line);
+    overflow: hidden
+}
+
+.track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--teal);
+    transition: width .3s, background .3s
+}
+
+.meter[data-level="1"] .track span {
+    background: var(--amber)
+}
+
+.meter[data-level="2"] .track span {
+    background: #FF6B5E
+}
+
+.verdict {
+    margin-top: 10px !important;
+    font-size: 15px
+}
+
+.meter[data-level="1"] .verdict {
+    color: var(--amber)
+}
+
+.meter[data-level="2"] .verdict {
+    color: #FF6B5E;
+    font-weight: 600
+}
+
+.safe {
+    margin: 10px 0 0;
+    padding-left: 22px
+}
+
+.safe li {
+    margin: 8px 0
+}
+
+/* Call to action */
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px
+}
+
+.cta p {
+    color: var(--muted)
+}
+
+.cta.ready {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 1px var(--teal)
+}
+
+@media (max-width:860px) {
+    .p-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Phishing practice activity, kept in this page's existing three-file set. */
+.simulator {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px
+}
+
+.simulator .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--teal)
+}
+
+.simulator .sim-intro {
+    max-width: 720px;
+    margin-bottom: 28px
+}
+
+.simulator .sim-intro h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 8px 0 12px
+}
+
+.simulator .sim-intro>p:last-child {
+    color: var(--muted);
+    font-size: 18px
+}
+
+.simulator .eyebrow,
+.simulator .message-label {
+    font-size: 12px;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--teal)
+}
+
+.simulator .activity {
+    max-width: 760px
+}
+
+.simulator .round-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.simulator .message-card {
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(34, 211, 197, .04)
+}
+
+.simulator .message-label {
+    margin: 0 0 14px
+}
+
+.simulator .message-text {
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-line
+}
+
+.simulator .sender-text {
+    margin: 16px 0 0 !important;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.simulator .choices {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.simulator .choices legend {
+    font-weight: 600;
+    margin-bottom: 12px
+}
+
+.simulator .feedback {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(34, 211, 197, .08)
+}
+
+.simulator .feedback[data-result="wrong"] {
+    background: rgba(255, 179, 71, .1)
+}
+
+.simulator .feedback p {
+    margin: 8px 0 0;
+    color: var(--muted)
+}
+
+.simulator .activity-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px
+}
+
+.simulator button:disabled {
+    opacity: .6;
+    cursor: default
+}
