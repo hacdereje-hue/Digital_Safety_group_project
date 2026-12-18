@@ -1,0 +1,532 @@
+
+/* =====================================
+   CYBERSAFE ETHIOPIA - HELP NOW PAGE
+   ===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #071525;
+    --navy-light: #0d2035;
+    --card: #102940;
+    --teal: #13c6b2;
+    --teal-dark: #0c9f91;
+    --white: #f4f8fc;
+    --muted: #a8bacb;
+    --border: rgba(255,255,255,0.10);
+    --red: #ff6464;
+    --orange: #f5a623;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+/* =====================================
+   TOP STATUS BAR
+   ===================================== */
+
+.top-bar {
+    min-height: 42px;
+    padding: 9px 6%;
+    background: #04101d;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+#status {
+    color: var(--teal);
+}
+
+#threat {
+    color: var(--orange);
+}
+
+#feed {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* =====================================
+   HEADER AND NAVIGATION
+   ===================================== */
+
+header {
+    min-height: 88px;
+    padding: 18px 6%;
+    background: var(--navy-light);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    color: var(--teal);
+    font-size: 22px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--teal);
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 2px;
+    background: var(--teal);
+    border-radius: 5px;
+}
+
+.languages {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.languages button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.languages button:hover,
+.languages button.selected {
+    background: var(--teal);
+    color: var(--navy);
+    border-color: var(--teal);
+}
+
+/* =====================================
+   MAIN CONTENT
+   ===================================== */
+
+main {
+    width: 88%;
+    max-width: 1180px;
+    margin: 55px auto 80px;
+}
+
+/* =====================================
+   INTRODUCTION BANNER
+   ===================================== */
+
+.intro {
+    padding: 55px 45px;
+    margin-bottom: 45px;
+    border: 1px solid rgba(19,198,178,0.25);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 90% 20%,
+        rgba(19,198,178,0.15),
+        transparent 35%),
+        linear-gradient(120deg, #102c43, #0b2034);
+    position: relative;
+    overflow: hidden;
+}
+
+.intro::before {
+    content: "EMERGENCY SUPPORT";
+    display: inline-block;
+    color: var(--teal);
+    border: 1px solid rgba(19,198,178,0.35);
+    background: rgba(19,198,178,0.08);
+    border-radius: 30px;
+    padding: 6px 13px;
+    margin-bottom: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.intro h1 {
+    max-width: 750px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.intro p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =====================================
+   TIMELINE SECTION
+   ===================================== */
+
+.timeline {
+    margin-bottom: 45px;
+}
+
+.timeline h2,
+.contacts h2,
+.report h2 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 23px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.timeline h2::before,
+.contacts h2::before,
+.report h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 4px;
+    height: 25px;
+    border-radius: 5px;
+    background: var(--teal);
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 25px;
+    align-items: start;
+    padding: 25px;
+    margin-bottom: 13px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.25s;
+    position: relative;
+}
+
+.step:hover {
+    border-color: rgba(19,198,178,0.6);
+    transform: translateX(4px);
+    background: #14334a;
+}
+
+.step > span {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 11px;
+    border-radius: 6px;
+    color: var(--teal);
+    background: rgba(19,198,178,0.10);
+    border: 1px solid rgba(19,198,178,0.25);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.step h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   URGENT CONTACTS
+   ===================================== */
+
+.contacts {
+    padding: 30px;
+    margin-bottom: 45px;
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 14px;
+    background: linear-gradient(120deg, #182a3b, #12263a);
+}
+
+.contacts h2::before {
+    background: var(--orange);
+}
+
+.contacts p {
+    padding: 14px 17px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contacts p::before {
+    content: "●";
+    color: var(--orange);
+    margin-right: 12px;
+}
+
+/* =====================================
+   REPORT FORM
+   ===================================== */
+
+.report {
+    padding: 38px;
+    border: 1px solid rgba(19,198,178,0.25);
+    border-radius: 15px;
+    background: var(--navy-light);
+}
+
+.report > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+#reportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#reportForm label {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#reportForm select,
+#reportForm textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #081a2b;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#reportForm select {
+    cursor: pointer;
+}
+
+#reportForm select:focus,
+#reportForm textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(19,198,178,0.10);
+}
+
+#reportForm textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+#reportForm textarea::placeholder {
+    color: #71869a;
+}
+
+#reportButton {
+    width: fit-content;
+    min-width: 165px;
+    margin-top: 13px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#reportButton:hover {
+    background: #42e2cf;
+    transform: translateY(-2px);
+}
+
+#formMessage {
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 7px;
+    color: #f5c46c;
+    font-size: 12px;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    padding: 28px 6%;
+    background: #04101d;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 1000px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        gap: 18px;
+    }
+
+    .languages {
+        margin-left: auto;
+    }
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 650px) {
+    .top-bar {
+        justify-content: center;
+        text-align: center;
+        padding: 12px 5%;
+        font-size: 10px;
+    }
+
+    header {
+        padding: 20px 5%;
+        gap: 18px;
+    }
+
+    header h2 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .languages {
+        margin: 0 auto;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    main {
+        width: 92%;
+        margin: 30px auto 55px;
+    }
+
+    .intro {
+        padding: 35px 23px;
+        margin-bottom: 35px;
+    }
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .intro p {
+        font-size: 13px;
+    }
+
+    .timeline h2,
+    .contacts h2,
+    .report h2 {
+        font-size: 20px;
+    }
+
+    .step {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 20px;
+    }
+
+    .step h3 {
+        font-size: 15px;
+    }
+
+    .contacts {
+        padding: 22px;
+    }
+
+    .report {
+        padding: 24px 19px;
+    }
+
+    #reportButton {
+        width: 100%;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
