@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../assets/home.css">
     <link rel="stylesheet" href="../assets/lesson.css">
 </head>
-<body>
+<body data-lesson-id="safe-browsing">
 
 <header class="lesson-header">
     <div class="lesson-header-container">
@@ -39,247 +39,42 @@
 
     </section>
 
-    <section class="lesson-content">
+    <section class="lesson-viewer">
 
-        <h2>1. What is Safe Browsing?</h2>
+    <div class="lesson-progress">
 
-        <p>
-            Safe browsing refers to the practices used to access and
-            explore websites while reducing the risk of cyber threats,
-            scams, malware, and unauthorized access to personal information.
-        </p>
+        <div class="lesson-progress-info">
+            <span id="pageIndicator">Page 1 of 9</span>
+            <span id="pagePercentage">0%</span>
+        </div>
 
-        <p>
-            Since people use the internet for communication, education,
-            shopping, banking, and entertainment, understanding safe
-            browsing is essential for protecting personal information
-            and digital devices.
-        </p>
+        <div class="lesson-progress-bar">
+            <div id="lessonProgressFill"></div>
+        </div>
 
-    </section>
+    </div>
 
-    <section class="lesson-content">
+    <div id="lessonPage" class="lesson-page">
+        <!-- Lesson content is loaded by JavaScript -->
+    </div>
 
-        <h2>2. Common Web Browsing Threats</h2>
+    <div class="lesson-controls">
 
-        <p>Internet users may encounter several types of online threats:</p>
+        <button id="previousPage" disabled>
+            ← Previous
+        </button>
 
-        <ul>
+        <button id="nextPage">
+            Next →
+        </button>
 
-            <li>
-                <strong>Malicious Websites:</strong>
-                Websites designed to distribute malware, steal
-                information, or deceive visitors.
-            </li>
+    </div>
 
-            <li>
-                <strong>Phishing Websites:</strong>
-                Fake websites that imitate legitimate services
-                to steal login credentials or financial information.
-            </li>
-
-            <li>
-                <strong>Malware Downloads:</strong>
-                Files that contain harmful software capable of
-                damaging devices or stealing information.
-            </li>
-
-            <li>
-                <strong>Malvertising:</strong>
-                Malicious advertisements used to expose users
-                to harmful content or fraudulent websites.
-            </li>
-
-            <li>
-                <strong>Drive-by Downloads:</strong>
-                Unwanted or malicious downloads that may occur
-                when visiting compromised websites.
-            </li>
-
-        </ul>
-
-    </section>
-
-    <section class="lesson-content">
-
-        <h2>3. How to Identify Secure and Suspicious Websites</h2>
-
-        <p>
-            Before entering personal information or downloading
-            anything, examine the website carefully.
-        </p>
-
-        <ul>
-
-            <li>Check the website address for spelling mistakes or unusual domains.</li>
-
-            <li>Look for unexpected redirects or suspicious pop-ups.</li>
-
-            <li>Be cautious of websites offering unrealistic rewards or prizes.</li>
-
-            <li>Verify that the website belongs to the organization you intend to visit.</li>
-
-            <li>Avoid entering sensitive information on unfamiliar websites.</li>
-
-        </ul>
-
-        <p>
-            Remember that a professional-looking website does not
-            automatically mean it is trustworthy.
-        </p>
-
-    </section>
-
-    <section class="lesson-content">
-
-        <h2>4. Understanding HTTPS and Website Security</h2>
-
-        <p>
-            HTTPS stands for Hypertext Transfer Protocol Secure.
-            It uses encryption to protect information exchanged
-            between your browser and a website.
-        </p>
-
-        <ul>
-
-            <li>
-                <strong>HTTP:</strong>
-                Does not provide the same transport encryption
-                as HTTPS.
-            </li>
-
-            <li>
-                <strong>HTTPS:</strong>
-                Uses TLS encryption to protect data transmitted
-                between the browser and website.
-            </li>
-
-        </ul>
-
-        <p>
-            HTTPS helps protect information while it travels
-            across the network. However, it does not prove that
-            a website is legitimate or free from scams.
-        </p>
-
-    </section>
-
-    <section class="lesson-content">
-
-        <h2>5. Safe Downloading Practices</h2>
-
-        <p>
-            Downloading files from untrusted sources can expose
-            your device to malware and other security threats.
-        </p>
-
-        <ul>
-
-            <li>Download software from official websites or trusted application stores.</li>
-
-            <li>Avoid downloading files from suspicious links.</li>
-
-            <li>Do not open unexpected email attachments.</li>
-
-            <li>Check file names and extensions before opening downloads.</li>
-
-            <li>Keep your antivirus and security software updated.</li>
-
-            <li>Install software updates from legitimate sources.</li>
-
-        </ul>
-
-    </section>
-
-    <section class="lesson-content">
-
-        <h2>6. Staying Safe on Public Wi-Fi</h2>
-
-        <p>
-            Public Wi-Fi networks are often available in airports,
-            hotels, libraries, cafes, and other public places.
-            However, some networks may be insecure or fraudulent.
-        </p>
-
-        <ul>
-
-            <li>Connect only to networks you can verify are legitimate.</li>
-
-            <li>Avoid sensitive activities on networks you do not trust.</li>
-
-            <li>Use HTTPS websites whenever possible.</li>
-
-            <li>Disable automatic connection to unknown Wi-Fi networks.</li>
-
-            <li>Keep file sharing turned off when using public networks.</li>
-
-            <li>Use a trusted VPN when appropriate, especially on untrusted networks.</li>
-
-        </ul>
-
-    </section>
-
-    <section class="lesson-content">
-
-        <h2>7. Best Practices for Safe Internet Browsing</h2>
-
-        <ul>
-
-            <li>Keep your browser and operating system updated.</li>
-
-            <li>Use strong and unique passwords for online accounts.</li>
-
-            <li>Enable multi-factor authentication whenever available.</li>
-
-            <li>Do not click suspicious links or advertisements.</li>
-
-            <li>Review website permissions for location, camera, and microphone access.</li>
-
-            <li>Log out of accounts when using shared computers.</li>
-
-            <li>Back up important information regularly.</li>
-
-            <li>Think carefully before sharing personal information online.</li>
-
-        </ul>
-
-    </section>
-
-    <section class="lesson-content lesson-summary">
-
-        <h2>8. What You Should Remember</h2>
-
-        <ul>
-
-            <li>Browse websites carefully and verify unfamiliar sources.</li>
-
-            <li>HTTPS encrypts connections but does not guarantee trustworthiness.</li>
-
-            <li>Download files only from trusted sources.</li>
-
-            <li>Be cautious when using public Wi-Fi.</li>
-
-            <li>Keep your browser, operating system, and security software updated.</li>
-
-            <li>Protect your personal information while browsing online.</li>
-
-        </ul>
-
-    </section>
-
-    <section class="lesson-navigation">
-
-        <a href="online-privacy.html" class="back-to-lessons">
-            ← Previous Lesson: Online Privacy
-        </a>
-
-        <a href="mobile-money-safety.html" class="next-lesson">
-            Next Lesson: Mobile Money Safety →
-        </a>
-
-    </section>
+</section>
 
 </main>
 
+<script src="../assets/lesson-data.js"></script>
+<script src="../assets/lesson.js"></script>
 </body>
 </html>

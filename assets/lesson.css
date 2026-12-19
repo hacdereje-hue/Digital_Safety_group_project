@@ -1,4 +1,7 @@
-/* Lesson page basic styling */
+
+/* =================================
+   LESSON PAGE BASIC STYLING
+================================= */
 
 body {
     background-color: #0b1120;
@@ -7,6 +10,10 @@ body {
     margin: 0;
     line-height: 1.6;
 }
+
+/* =================================
+   LESSON HEADER
+================================= */
 
 .lesson-header {
     background-color: #090d17;
@@ -36,11 +43,19 @@ body {
     color: #38bdf8;
 }
 
+/* =================================
+   LESSON MAIN CONTAINER
+================================= */
+
 .lesson-main {
     max-width: 1000px;
     margin: 40px auto;
     padding: 0 25px;
 }
+
+/* =================================
+   LESSON HERO
+================================= */
 
 .lesson-hero {
     background-color: #111c2f;
@@ -70,6 +85,10 @@ body {
     font-size: 16px;
     max-width: 750px;
 }
+
+/* =================================
+   OLD LESSON CONTENT STYLING
+================================= */
 
 .lesson-content {
     background-color: #111c2f;
@@ -105,6 +124,10 @@ body {
 .lesson-content strong {
     color: #f8fafc;
 }
+
+/* =================================
+   PASSWORD EXAMPLES
+================================= */
 
 .password-example {
     display: grid;
@@ -150,6 +173,10 @@ body {
     color: #86efac;
 }
 
+/* =================================
+   LESSON SUMMARY
+================================= */
+
 .lesson-summary {
     border-left: 4px solid #38bdf8;
 }
@@ -161,6 +188,10 @@ body {
 .lesson-summary ul {
     list-style-type: square;
 }
+
+/* =================================
+   OLD LESSON NAVIGATION
+================================= */
 
 .lesson-navigation {
     display: flex;
@@ -186,6 +217,163 @@ body {
     background-color: #38bdf8;
     color: #0b1120;
 }
+
+/* =================================
+   REUSABLE LESSON VIEWER
+================================= */
+
+.lesson-viewer {
+    margin-bottom: 35px;
+}
+
+/* Lesson Progress */
+
+.lesson-progress {
+    margin-bottom: 25px;
+}
+
+.lesson-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lesson-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#lessonProgressFill {
+    height: 100%;
+    width: 0;
+    background-color: #38bdf8;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Lesson Content Viewer */
+
+.lesson-page {
+    background-color: #111c30;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #26364d;
+    min-height: 300px;
+    line-height: 1.8;
+    color: #cbd5e1;
+
+    animation: lessonFadeIn 0.35s ease;
+}
+
+.lesson-page h2 {
+    color: #38bdf8;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.lesson-page h3 {
+    color: #38bdf8;
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.lesson-page p {
+    margin-bottom: 16px;
+}
+
+.lesson-page p:last-child {
+    margin-bottom: 0;
+}
+
+.lesson-page ul {
+    padding-left: 25px;
+    margin-bottom: 18px;
+}
+
+.lesson-page li {
+    margin-bottom: 12px;
+}
+
+.lesson-page strong {
+    color: #f8fafc;
+}
+
+/* =================================
+   LESSON PAGE ANIMATION
+================================= */
+
+@keyframes lessonFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   PREVIOUS AND NEXT BUTTONS
+================================= */
+
+.lesson-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.lesson-controls button {
+    padding: 12px 24px;
+    background-color: #38bdf8;
+    color: #0b1120;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.lesson-controls button:hover:not(:disabled) {
+    background-color: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+.lesson-controls button:disabled {
+    background-color: #475569;
+    color: #cbd5e1;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.lesson-controls button:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 4px;
+}
+
+.lesson-controls button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 768px) {
 
@@ -215,5 +403,60 @@ body {
     .lesson-navigation a {
         text-align: center;
     }
+}
 
+@media (max-width: 600px) {
+
+    .lesson-viewer {
+        padding: 15px;
+    }
+
+    .lesson-progress-info {
+        font-size: 13px;
+    }
+
+    .lesson-progress-bar {
+        height: 8px;
+    }
+
+    .lesson-page {
+        padding: 18px;
+        min-height: 250px;
+    }
+
+    .lesson-page h2 {
+        font-size: 20px;
+    }
+
+    .lesson-controls {
+        gap: 10px;
+    }
+
+    .lesson-controls button {
+        flex: 1;
+        padding: 11px 10px;
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY: REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lesson-page {
+        animation: none;
+    }
+
+    .lesson-page,
+    #lessonProgressFill,
+    .lesson-controls button {
+        transition: none;
+    }
+
+    .lesson-controls button:hover:not(:disabled),
+    .lesson-controls button:active:not(:disabled) {
+        transform: none;
+    }
 }

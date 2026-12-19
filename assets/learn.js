@@ -47,28 +47,62 @@ filterLessons();
 
 });
 
-// Lesson completion tracking
+// Automatic lesson completion tracking
 
 const completedLessons = JSON.parse(
     localStorage.getItem("completedLessons") || "[]"
 );
 
+const lessonProgress = JSON.parse(
+    localStorage.getItem("lessonProgress") || "{}"
+);
+
 const completeButtons = document.querySelectorAll(".complete-btn");
+
+// Update individual lesson cards
+completeButtons.forEach(function (button) {
+
+    const lessonId = button.dataset.lesson;
+
+    const card = button.closest(".lesson-card");
+
+    const isCompleted = completedLessons.includes(lessonId);
+
+    // Hide the old manual completion button
+    button.hidden = true;
+
+    // Update lesson progress
+   const percentage = isCompleted
+    ? 100
+    : (lessonProgress[lessonId] || 0);
+
+    card.querySelector(".progress-percentage").textContent =
+        percentage + "%";
+
+    card.querySelector(".progress-fill").style.width =
+        percentage + "%";
+
+    // Show completion status
+    if (isCompleted) {
+        card.classList.add("lesson-completed");
+    }
+
+});
 
 // Update overall learning progress
 function updateOverallProgress() {
 
     const totalLessons = completeButtons.length;
 
-    const completedCount = completedLessons.filter(function (lessonId) {
-        return Array.from(completeButtons).some(function (button) {
-            return button.dataset.lesson === lessonId;
-        });
-    }).length;
+    const completedCount = Array.from(completeButtons).filter(
+        function (button) {
+            return completedLessons.includes(button.dataset.lesson);
+        }
+    ).length;
 
-    const percentage = Math.round(
-        (completedCount / totalLessons) * 100
-    );
+    const percentage = totalLessons > 0
+        ? Math.round((completedCount / totalLessons) * 100)
+        : 0;
 
     document.getElementById("overallProgressText").textContent =
         `${completedCount} of ${totalLessons} lessons completed`;
@@ -80,45 +114,4 @@ function updateOverallProgress() {
         percentage + "% completed";
 }
 
-completeButtons.forEach(function (button) {
-
-    const lessonId = button.dataset.lesson;
-
-    if (completedLessons.includes(lessonId)) {
-        button.textContent = "Completed ✓";
-        button.classList.add("completed");
-
-        updateLessonProgress(button);
-    }
-
-    button.addEventListener("click", function () {
-
-        if (!completedLessons.includes(lessonId)) {
-
-            completedLessons.push(lessonId);
-
-            localStorage.setItem(
-                "completedLessons",
-                JSON.stringify(completedLessons)
-            );
-
-            button.textContent = "Completed ✓";
-            button.classList.add("completed");
-
-            updateLessonProgress(button);
-        }
-
-    });
-
-});
-
 updateOverallProgress();
-
-function updateLessonProgress(button) {
-
-    const card = button.closest(".lesson-card");
-
-    card.querySelector(".progress-percentage").textContent = "100%";
-
-    card.querySelector(".progress-fill").style.width = "100%";
-}
