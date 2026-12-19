@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CyberSafe Ethiopia | Threat Awareness</title>
+    <meta
+      name="description"
+      content="Learn about phishing, online scams, malware and identity theft, their warning signs and safe actions."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/threat.css" />
+  </head>
+  <body data-page="threats">
+    <div id="site-header"></div>
+
+    <main class="threats" id="threatsPage">
+      <section class="intro">
+        <h1 data-i18n="tTitle">Know the Threats</h1>
+        <p data-i18n="tIntro">
+          Learn how common online threats work, the warning signs to notice, and
+          the safe actions to take.
+        </p>
+        <div class="t-progress">
+          <span id="readText"></span>
+          <div
+            class="bar"
+            id="readBar"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+            aria-labelledby="readText"
+          >
+            <span id="readFill"></span>
+          </div>
+          <button class="link-btn" id="readReset" data-i18n="tReset">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <div
+        class="tabs"
+        id="tabs"
+        role="tablist"
+        aria-label="Threat topics"
+      ></div>
+      <section
+        id="panel"
+        role="tabpanel"
+        tabindex="0"
+        aria-live="polite"
+      ></section>
+
+      <section class="cta box" id="cta">
+        <div>
+          <h2 data-i18n="tCtaTitle">Ready to practise?</h2>
+          <p id="ctaText" data-i18n="tCtaText">
+            Try the Phishing Awareness Activity with fictional messages. Nothing
+            real is collected.
+          </p>
+        </div>
+        <a class="btn primary big" href="#activity" data-i18n="tCtaBtn"
+          >Try the Phishing Activity</a
+        >
+      </section>
+    </main>
+
+    <main class="simulator threats" id="activityPage" hidden></main>
+
+    <script src="assets/home.js"></script>
+    <script src="assets/threat.js"></script>
+  </body>
+</html>
