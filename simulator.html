@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06101F">
+  <title>CyberSafe Ethiopia | Is This Message Safe?</title>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/simulator.css">
+</head>
+<body data-page="simulator">
+  <div class="status-strip" aria-label="Platform status">
+    <span class="status-dot"></span><span data-i18n="statusProtected">STATUS: PROTECTED</span>
+    <span data-i18n="threatLevel">THREAT LEVEL:</span><strong data-i18n="elevated">ELEVATED</strong>
+    <span class="status-feed" data-i18n="sampleFeed">SAMPLE FEED: fake job offers and OTP requests are rising</span>
+  </div>
+  <div id="site-header"></div>
+
+  <main class="simulator-page">
+    <section class="simulator-intro">
+      <h1 data-i18n="simTitle">Is This Message Safe?</h1>
+      <p data-i18n="simLead">Look at the message below and decide if it is a phishing attempt.</p>
+    </section>
+
+    <section class="simulator-layout" aria-label="Message safety exercise">
+      <article class="message-card" aria-label="Sample email">
+        <div class="message-meta">
+          <p><strong data-i18n="fromLabel">From:</strong> <bdi>support@amazone-offer.com</bdi></p>
+          <p><strong data-i18n="subjectLabel">Subject:</strong> <span data-i18n="sampleSubject">Your Account Will Be Suspended!</span></p>
+        </div>
+        <div class="message-body">
+          <p data-i18n="sampleGreeting">Dear customer, we noticed unusual activity.</p>
+          <button class="message-link" id="checkLink" type="button" data-i18n="clickHere">Click here</button>
+          <span data-i18n="sampleUrgency">within 24 hours to avoid account suspension.</span>
+          <div><button class="fake-link-button" id="checkLinkButton" type="button" data-i18n="checkLink">Check Link</button></div>
+        </div>
+      </article>
+
+      <section class="answer-panel" aria-labelledby="answerHeading">
+        <h2 id="answerHeading" data-i18n="yourChoice">Your answer</h2>
+        <fieldset class="answer-options">
+          <legend class="visually-hidden" data-i18n="chooseOne">Choose one answer</legend>
+          <label class="answer-option"><input type="radio" name="messageAnswer" value="safe"><span data-i18n="safeMessage">Safe message</span></label>
+          <label class="answer-option"><input type="radio" name="messageAnswer" value="phishing" checked><span data-i18n="phishingMessage">Phishing message</span></label>
+        </fieldset>
+        <p class="answer-error" id="answerError" role="alert" hidden data-i18n="chooseError">Please choose an answer before submitting.</p>
+        <button class="btn primary submit-answer" id="submitAnswer" type="button" data-i18n="submitAnswer">Submit answer</button>
+
+        <div class="feedback-card is-correct" id="feedbackCard" role="status" aria-live="polite">
+          <h3 id="feedbackTitle" data-i18n="correctFlags">Correct. 3 red flags</h3>
+          <p id="feedbackText" data-i18n="flagExplanation">1. The sender domain is misspelled. 2. It creates urgency with a 24-hour threat. 3. It uses a generic greeting instead of your name.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="link-warning" id="linkWarning" aria-labelledby="linkWarningTitle">
+    <p class="warning-kicker" data-i18n="linkWarningKicker">LINK SAFETY</p>
+    <h2 id="linkWarningTitle" data-i18n="linkWarningTitle">Do not open suspicious links</h2>
+    <p data-i18n="linkWarningText">This is a demonstration link. The sender domain imitates a familiar brand. Do not click links in unexpected messages; visit the official website or app yourself.</p>
+    <button class="btn primary" type="button" data-close data-i18n="gotIt">Got it</button>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <script src="assets/home.js"></script>
+  <script src="assets/simulator.js"></script>
+</body>
+</html>
