@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Now - CyberSafe Ethiopia</title>
+    <link rel="stylesheet" href="helpnow.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <span id="status">● STATUS: PROTECTED</span>
+        <span id="threat">THREAT LEVEL: ELEVATED</span>
+        <span id="feed">SAMPLE FEED: Fake job offers and OTP requests are rising</span>
+    </div>
+
+    <header>
+        <h2>CyberSafe Ethiopia</h2>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="threats.html">Threats</a>
+            <a href="scam-checker.html">Scam Checker</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="helpnow.html" class="active">Help Now</a>
+        </nav>
+
+        <div class="languages">
+            <button data-lang="en">EN</button>
+            <button data-lang="am">አማ</button>
+            <button data-lang="om">Oromoo</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h1 id="heading">I was scammed: what now?</h1>
+            <p id="introText">Stay calm. Follow these steps in order. Speed matters most in the first hour.</p>
+        </section>
+
+        <section class="timeline">
+            <h2 id="stepsTitle">Your first 60 minutes</h2>
+
+            <div class="step">
+                <span>0–5 MIN</span>
+                <div>
+                    <h3 id="step1Title">Stop all contact</h3>
+                    <p id="step1Text">Don't reply, send more money, or share codes. Block the number.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>5–15 MIN</span>
+                <div>
+                    <h3 id="step2Title">Contact your bank or mobile money provider</h3>
+                    <p id="step2Text">Ask them to freeze your account or reverse the transfer. Use an official contact number.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>15–30 MIN</span>
+                <div>
+                    <h3 id="step3Title">Secure your accounts</h3>
+                    <p id="step3Text">Change your passwords, enable two-step verification, and log out other devices.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>30–45 MIN</span>
+                <div>
+                    <h3 id="step4Title">Save evidence</h3>
+                    <p id="step4Text">Save screenshots of messages, numbers, links, and receipts. Do not delete anything.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>45–60 MIN</span>
+                <div>
+                    <h3 id="step5Title">Report the scam</h3>
+                    <p id="step5Text">Report it to the appropriate authorities and warn family and friends.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contacts">
+            <h2 id="contactsTitle">Urgent contacts</h2>
+            <p id="bankContact">Bank: Contact your bank using its official number.</p>
+            <p id="mobileContact">Mobile money: Contact your provider through its official support channel.</p>
+            <p id="policeContact">Police cyber unit: Use an officially verified reporting channel.</p>
+        </section>
+
+        <section class="report">
+            <h2 id="reportTitle">Report this scam</h2>
+            <p id="reportIntro">Describe what happened. Do not include passwords, PINs, or verification codes.</p>
+
+            <form id="reportForm">
+                <label id="typeLabel" for="scamType">Scam type</label>
+                <select id="scamType" required>
+                    <option value="">Select scam type</option>
+                    <option>Fake job offer</option>
+                    <option>Mobile money fraud</option>
+                    <option>Phishing message</option>
+                    <option>Online shopping scam</option>
+                    <option>Other</option>
+                </select>
+
+                <label id="descriptionLabel" for="description">What happened?</label>
+                <textarea id="description" rows="5" placeholder="Describe the incident..." required></textarea>
+
+                <button type="submit" id="reportButton">Submit report</button>
+            </form>
+
+            <p id="formMessage">Demo only: this form does not send reports to authorities.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footerText">CyberSafe Ethiopia · Learn. Be Aware. Stay Safe.</p>
+        <p>Privacy | Contact</p>
+    </footer>
+
+    <script src="helpnow.js"></script>
+</body>
+</html>
