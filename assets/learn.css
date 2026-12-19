@@ -148,8 +148,10 @@
 /* Completed progress */
 .progress-fill {
     height: 100%;
+    width: 0%;
     background-color: var(--teal);
     border-radius: 10px;
+    transition: width 0.4s ease;
 }
 
 /* Learn more link */
@@ -210,4 +212,87 @@
     height: 140px;
     object-fit: cover;
     border-radius: 10px;
+}
+
+/* Lesson action buttons */
+.lesson-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.lesson-actions .learn-more {
+    text-align: center;
+}
+
+.complete-btn {
+    padding: 10px 14px;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    background: transparent;
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.complete-btn:hover {
+    background: #38bdf8;
+    color: #0b1120;
+}
+
+.complete-btn.completed {
+    background: #16a34a;
+    color: white;
+    border-color: #16a34a;
+    cursor: default;
+}
+
+.complete-btn.completed:hover {
+    background: #16a34a;
+    color: white;
+}
+
+.overall-progress {
+    background: #111c30;
+    border: 1px solid #26364f;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.overall-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.overall-progress-info h2 {
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.overall-progress-info span,
+#overallProgressPercentage {
+    color: #38bdf8;
+    font-size: 14px;
+}
+
+.overall-progress-bar {
+    height: 10px;
+    background: #26364f;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.overall-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    border-radius: 10px;
+    transition: width 0.4s ease;
 }
