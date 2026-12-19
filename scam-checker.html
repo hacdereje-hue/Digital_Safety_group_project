@@ -3,37 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check suspicious messages and links for common scam warning signs.">
   <title>CyberSafe Ethiopia | Scam Checker</title>
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/threats.css">
+  <style>
+    .checker-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;color:var(--threat-muted);font-size:12px}
+    .checker-tools output{font-variant-numeric:tabular-nums}.checker-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+    .checker-examples button,.checker-history button{border:1px solid var(--threat-line);border-radius:8px;background:#12243c;color:var(--threat-text);padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}
+    .checker-examples button:hover,.checker-history button:hover{border-color:var(--threat-teal)}
+    .checker-privacy{margin:15px 0 0;padding:12px;border:1px solid var(--threat-line);border-radius:10px;color:var(--threat-muted);font-size:12px;line-height:1.55}
+    .checker-history{margin-top:22px;padding:20px;background:var(--threat-panel);border:1px solid var(--threat-line);border-radius:16px}
+    .checker-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.checker-history h2{font-size:18px;margin:0}.checker-history-list{list-style:none;margin:14px 0 0;padding:0}
+    .checker-history-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--threat-line);font-size:13px}
+    .checker-history-list small{display:block;color:var(--threat-muted);margin-top:4px}.checker-history-empty{color:var(--threat-muted);font-size:13px}
+    .checker-history-score{font:700 13px monospace;white-space:nowrap}.checker-history-score.high{color:var(--threat-red)}.checker-history-score.medium{color:var(--threat-amber)}.checker-history-score.low{color:var(--threat-teal)}
+    .checker-history-opt{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--threat-muted);font-size:12px}.checker-history-opt input{accent-color:var(--threat-teal)}
+    .checker-result-card[hidden],#resultContent[hidden],#emptyState[hidden]{display:none}.checker-status{font-size:12px;color:var(--threat-muted);margin:0 0 8px}.checker-flags li:before{content:"⚑";color:var(--threat-amber)}
+    .checker-method{font-size:11px;color:var(--threat-muted);margin-top:13px;line-height:1.5}
+    @media(max-width:520px){.checker-buttons{flex-wrap:wrap}.checker-buttons .btn{flex:1}.checker-history-list li{align-items:flex-start}}
+  </style>
 </head>
 <body data-page="checker">
   <div id="site-header"></div>
   <main class="scam-checker-page">
     <section class="checker-intro">
       <h1>Scam Checker</h1>
-      <p>Paste a suspicious SMS, email or link. We show the red flags and what to do.</p>
+      <p>Check suspicious SMS messages, emails, job offers, prize notifications, loan ads, mobile-money messages and website links for common warning signs.</p>
     </section>
 
-    <section class="checker-grid">
-      <form class="checker-input-card" id="checkerForm">
-        <label for="messageInput">Message or link</label>
-        <textarea id="messageInput" rows="7" maxlength="5000" placeholder="Paste a suspicious SMS, email or link here..."></textarea>
-        <div class="checker-buttons"><button class="btn primary" type="submit">Analyze message</button><button class="btn ghost" id="clearButton" type="button">Clear</button></div>
-        <p class="checker-note">Your text is not stored. This check runs in your browser.</p>
+    <section class="checker-grid" aria-label="Scam checker">
+      <form class="checker-input-card" id="checkerForm" novalidate>
+        <label for="messageInput">Paste a suspicious message or link</label>
+        <textarea id="messageInput" rows="9" maxlength="5000" required aria-describedby="charCount inputError privacyNotice" placeholder="Example: Congratulations! You have won 50,000 ETB. Send your OTP to claim your prize within 30 minutes."></textarea>
+        <div class="checker-tools"><span>Messages and URLs up to 5,000 characters</span><output id="charCount" aria-live="polite">0 / 5,000</output></div>
         <p class="checker-error" id="inputError" role="alert" hidden></p>
+        <div class="checker-buttons"><button class="btn primary" type="submit">Analyze</button><button class="btn ghost" id="clearButton" type="button">Clear</button></div>
+        <div class="checker-examples" aria-label="Example messages">
+          <strong style="width:100%;font-size:12px;color:var(--threat-muted)">Try an example</strong>
+          <button type="button" data-example="job">Fake job</button><button type="button" data-example="otp">OTP request</button><button type="button" data-example="prize">Fake prize</button><button type="button" data-example="bank">Bank warning</button><button type="button" data-example="friend">Friend greeting</button><button type="button" data-example="appointment">Appointment reminder</button>
+        </div>
+        <p class="checker-privacy" id="privacyNotice"><strong>Privacy:</strong> Your messages are analyzed in your browser. They are not uploaded to a server or stored by default. Do not paste passwords, OTP codes, PINs or other confidential information.</p>
+        <label class="checker-history-opt"><input type="checkbox" id="saveHistory"> Save scan summaries in this browser session (message text is never saved)</label>
       </form>
 
-      <section class="checker-result-card" id="resultCard" aria-live="polite">
+      <section class="checker-result-card" id="resultCard" aria-live="polite" aria-atomic="true">
         <span class="threat-label">SCAN RESULT</span>
-        <div id="emptyState" class="checker-empty"><div class="checker-scan-mark">◎</div><h2>Ready to scan</h2><p>Paste a message to see its risk level and possible warning signs.</p></div>
+        <div id="emptyState" class="checker-empty"><div class="checker-scan-mark" aria-hidden="true">◎</div><h2>Ready to analyze</h2><p>Paste a message or choose an example to see its risk level and possible warning signs.</p></div>
         <div id="resultContent" hidden>
-          <div class="checker-risk-heading"><strong id="riskScore" class="checker-risk-score">92</strong><div><h2 id="riskLevel">HIGH RISK</h2><p id="riskDescription">Very likely to be a scam. Do not reply.</p></div></div>
-          <div class="checker-meter"><span id="riskMeterFill"></span></div>
+          <div class="checker-risk-heading"><strong id="riskScore" class="checker-risk-score">0</strong><div><h2 id="riskLevel">LOW RISK</h2><p id="riskDescription"></p></div></div>
+          <p class="checker-status" id="scoreLabel">0/100 – Low risk</p>
+          <div class="checker-meter" role="meter" aria-label="Scam risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="riskMeter"><span id="riskMeterFill"></span></div>
+          <h3 style="font-size:15px;margin:14px 0 8px">Detected red flags</h3>
           <ul class="checker-flags" id="redFlags"></ul>
-          <p class="checker-advice"><b>What to do:</b> <span id="recommendation"></span></p>
+          <p class="checker-advice"><b>Recommended action:</b> <span id="recommendation"></span></p>
+          <p class="checker-method">This is a rule-based checker, not an AI security scanner. It identifies possible indicators and cannot confirm whether a message is fraudulent or safe.</p>
         </div>
       </section>
+    </section>
+
+    <section class="checker-history" aria-labelledby="historyTitle">
+      <div class="checker-history-head"><h2 id="historyTitle">Recent scan history</h2><button class="btn ghost" id="clearHistoryButton" type="button">Clear history</button></div>
+      <p class="checker-history-empty" id="historyEmpty">No scans saved in this browser session. Turn on the optional setting above to keep score summaries.</p>
+      <ul class="checker-history-list" id="historyList"></ul>
     </section>
   </main>
   <div id="site-footer"></div>
