@@ -4,7 +4,18 @@ const translations = {
         status: "● STATUS: PROTECTED",
         threat: "THREAT LEVEL: ELEVATED",
         feed: "SAMPLE FEED: Fake job offers and OTP requests are rising",
-        nav: ["Home", "Learn", "Threats", "Scam Checker", "Quiz", "Help Now"],
+
+        nav: [
+            "Home",
+            "Learn",
+            "Threats",
+            "Scam Checker",
+            "Simulator",
+            "Quiz",
+            "Help Now",
+            "About"
+        ],
+
         heading: "I was scammed: what now?",
         intro: "Stay calm. Follow these steps in order. Speed matters most in the first hour.",
         stepsTitle: "Your first 60 minutes",
@@ -62,7 +73,18 @@ const translations = {
         status: "● ሁኔታ፦ ደህንነቱ የተጠበቀ",
         threat: "የአደጋ ደረጃ፦ ከፍ ያለ",
         feed: "የማሳያ መረጃ፦ የሐሰት ሥራ ቅጥር እና የOTP ጥያቄዎች እየጨመሩ ነው",
-        nav: ["መነሻ", "ተማር", "ስጋቶች", "የማጭበርበር ማረጋገጫ", "ጥያቄዎች", "እርዳታ"],
+
+        nav: [
+            "መነሻ",
+            "ተማር",
+            "ስጋቶች",
+            "የማጭበርበር ማረጋገጫ",
+            "ማስመሰያ",
+            "ጥያቄዎች",
+            "እርዳታ",
+            "ስለ እኛ"
+        ],
+
         heading: "ተጭበርብሬያለሁ፤ አሁን ምን ላድርግ?",
         intro: "ተረጋጋ። እነዚህን እርምጃዎች በቅደም ተከተል ተከተል። የመጀመሪያው ሰዓት በጣም አስፈላጊ ነው።",
         stepsTitle: "የመጀመሪያዎቹ 60 ደቂቃዎች",
@@ -108,7 +130,7 @@ const translations = {
         placeholder: "የተፈጠረውን ነገር ግለጽ...",
         reportButton: "ሪፖርት አስገባ",
 
-        formMessage: "ለማሳያ ብቻ፦ ይህ ቅጽ ሪፖርትን ለባለሥልጣናት አይልክም。",
+        formMessage: "ለማሳያ ብቻ፦ ይህ ቅጽ ሪፖርትን ለባለሥልጣናት አይልክም።",
 
         submitted: "የማሳያ ምላሽ፦ ሪፖርትህ አልተላከም። ይህ ድረ-ገጽ ከሪፖርት አገልግሎት ጋር አልተገናኘም። እባክህ ባንክህን ወይም ተገቢውን ይፋዊ አገልግሎት በቀጥታ አነጋግር።",
 
@@ -120,7 +142,18 @@ const translations = {
         status: "● HAALA: EEGUMSA JALA",
         threat: "SADARKAA BALA: OL'AANAA",
         feed: "ODEEFFANNOO: Carraa hojii sobaa fi gaaffiin OTP dabalaa jiru",
-        nav: ["Mana", "Baradhu", "Sodaawwan", "Sakatta'aa Gowwoomsaa", "Gaaffii", "Gargaarsa"],
+
+        nav: [
+            "Mana",
+            "Baradhu",
+            "Sodaawwan",
+            "Sakatta'aa Gowwoomsaa",
+            "Simulaatorii",
+            "Gaaffii",
+            "Gargaarsa",
+            "Waa'ee Keenya"
+        ],
+
         heading: "Na gowwoomsaniiru: amma maal gochuu qaba?",
         intro: "Tasgabbaa'i. Tarkaanfiiwwan kana tartiibaan hordofi. Sa'aatiin jalqabaa baay'ee barbaachisaa dha.",
         stepsTitle: "Daqiiqaa 60 jalqabaa",
@@ -175,6 +208,20 @@ const translations = {
     }
 };
 
+
+// Track selected language
+const languageInput = document.createElement("input");
+languageInput.type = "hidden";
+languageInput.id = "currentLanguage";
+languageInput.value = "en";
+document.body.appendChild(languageInput);
+
+
+// Report form
+const reportForm = document.getElementById("reportForm");
+const formMessage = document.getElementById("formMessage");
+
+
 // Change page language
 function changeLanguage(language) {
     const t = translations[language];
@@ -187,7 +234,10 @@ function changeLanguage(language) {
     document.getElementById("threat").textContent = t.threat;
     document.getElementById("feed").textContent = t.feed;
 
-    document.querySelectorAll("nav a").forEach((link, index) => {
+    // Update the eight navigation links.
+    const navigationLinks = document.querySelectorAll("nav a");
+
+    navigationLinks.forEach((link, index) => {
         if (t.nav[index]) {
             link.textContent = t.nav[index];
         }
@@ -220,20 +270,20 @@ function changeLanguage(language) {
         }
     });
 
-    document.getElementById("descriptionLabel").textContent = t.descriptionLabel;
+    document.getElementById("descriptionLabel").textContent =
+        t.descriptionLabel;
+
     document.getElementById("description").placeholder = t.placeholder;
     document.getElementById("reportButton").textContent = t.reportButton;
 
-    // Keep the correct message when changing language after submission.
-    const message = document.getElementById("formMessage");
-
     if (reportForm.dataset.submitted === "true") {
-        message.textContent = t.submitted;
+        formMessage.textContent = t.submitted;
     } else {
-        message.textContent = t.formMessage;
+        formMessage.textContent = t.formMessage;
     }
 
     const footerParagraphs = document.querySelectorAll("footer p");
+
     footerParagraphs[0].textContent = t.footer;
     footerParagraphs[1].textContent = t.footerLinks;
 
@@ -245,8 +295,9 @@ function changeLanguage(language) {
         }
     });
 
-    document.getElementById("currentLanguage").value = language;
+    languageInput.value = language;
 }
+
 
 // Language buttons
 document.querySelectorAll("[data-lang]").forEach(button => {
@@ -255,33 +306,23 @@ document.querySelectorAll("[data-lang]").forEach(button => {
     });
 });
 
-// Report form
-const reportForm = document.getElementById("reportForm");
 
+// Report form submission
 reportForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const language = document.getElementById("currentLanguage").value;
-    const message = document.getElementById("formMessage");
+    const language = languageInput.value;
 
     reportForm.dataset.submitted = "true";
 
-    message.textContent = translations[language].submitted;
+    formMessage.textContent = translations[language].submitted;
 
-    message.scrollIntoView({
+    formMessage.scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
 });
 
-// Track selected language
-const languageInput = document.createElement("input");
-
-languageInput.type = "hidden";
-languageInput.id = "currentLanguage";
-languageInput.value = "en";
-
-document.body.appendChild(languageInput);
 
 // Start page in English
 changeLanguage("en");

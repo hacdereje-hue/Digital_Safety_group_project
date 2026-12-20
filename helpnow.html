@@ -1,12 +1,15 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Help Now - CyberSafe Ethiopia</title>
     <link rel="stylesheet" href="helpnow.css">
 </head>
+
 <body>
 
     <div class="top-bar">
@@ -18,14 +21,18 @@
     <header>
         <h2>CyberSafe Ethiopia</h2>
 
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="learn.html">Learn</a>
-            <a href="threats.html">Threats</a>
-            <a href="scam-checker.html">Scam Checker</a>
-            <a href="quiz.html">Quiz</a>
-            <a href="helpnow.html" class="active">Help Now</a>
-        </nav>
+     
+<nav>
+    <a href="home.html">Home</a>
+    <a href="learn.html">Learn</a>
+    <a href="threats.html">Threats</a>
+    <a href="scam-checker.html">Scam Checker</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="helpnow.html" class="active">Help Now</a>
+    <a href="about.html">About</a>
+</nav>
+
 
         <div class="languages">
             <button data-lang="en">EN</button>
@@ -97,6 +104,7 @@
 
             <form id="reportForm">
                 <label id="typeLabel" for="scamType">Scam type</label>
+
                 <select id="scamType" required>
                     <option value="">Select scam type</option>
                     <option>Fake job offer</option>
@@ -107,6 +115,7 @@
                 </select>
 
                 <label id="descriptionLabel" for="description">What happened?</label>
+
                 <textarea id="description" rows="5" placeholder="Describe the incident..." required></textarea>
 
                 <button type="submit" id="reportButton">Submit report</button>
@@ -122,5 +131,6 @@
     </footer>
 
     <script src="helpnow.js"></script>
+
 </body>
 </html>
